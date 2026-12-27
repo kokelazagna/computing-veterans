@@ -1,0 +1,27 @@
+RewriteEngine On
+# RewriteBase removed - Apache will automatically detect the base path
+# This works for both root level (production) and subdirectory (local dev)
+
+# Block direct access to sensitive directories (return 404 Not Found)
+# Note: Removed 'service' from block list as it's used for API endpoints
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(app|vendor|storage|logs)(/|$) - [R=404,L]
+
+# Disable directory listing
+Options -Indexes
+
+# Disable error display in production
+php_flag display_errors Off
+php_flag display_startup_errors Off
+php_value error_reporting E_ALL
+php_value log_errors On
+
+# Redirect index.html to index.php
+RewriteRule ^index\.html$ index.php [R=301,L]
+
+# If the request is not an existing file or folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Send the whole path to route.php
+RewriteRule ^(.*)$ route.php?url=$1 [QSA,L]

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Solutions - Enterprise Cloud Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/lucide@latest/" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/public/css/style.css">
+  <link rel="stylesheet" href="/assets/public/css/services.css">
+  <link rel="stylesheet" href="/assets/public/css/spinner.css">
+  <script src="/assets/public/js/helper.js" type="module"></script>
+  <script>
+    // Page Loader Helper - Available globally
+    (function() {
+        let pageLoader = null;
+        
+        window.showPageLoader = function(text = "Loading...") {
+            if (pageLoader) {
+                window.hidePageLoader();
+            }
+            
+            pageLoader = document.createElement('div');
+            pageLoader.className = 'page-loader';
+            pageLoader.innerHTML = `
+                <div class="page-loader-content">
+                    <div class="page-loader-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <p class="page-loader-text">${text}</p>
+                </div>
+            `;
+            document.body.appendChild(pageLoader);
+            document.body.classList.add('page-loading');
+            
+            setTimeout(function() {
+                if (pageLoader) {
+                    pageLoader.classList.add('active');
+                }
+            }, 10);
+        };
+        
+        window.hidePageLoader = function() {
+            if (pageLoader) {
+                pageLoader.classList.remove('active');
+                setTimeout(function() {
+                    if (pageLoader && pageLoader.parentNode) {
+                        pageLoader.parentNode.removeChild(pageLoader);
+                    }
+                    pageLoader = null;
+                    document.body.classList.remove('page-loading');
+                }, 300);
+            }
+        };
+        
+        // Auto-show loader on pages that opt-in via data-auto-loader attribute
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                if (document.body && document.body.getAttribute('data-auto-loader') === 'true') {
+                    window.showPageLoader('Loading page...');
+                    window.addEventListener('load', function() {
+                        window.hidePageLoader();
+                    });
+                }
+            });
+        } else if (document.body && document.body.getAttribute('data-auto-loader') === 'true') {
+            window.showPageLoader('Loading page...');
+            if (document.readyState === 'complete') {
+                window.hidePageLoader();
+            } else {
+                window.addEventListener('load', function() {
+                    window.hidePageLoader();
+                });
+            }
+        }
+    })();
+  </script>
+</head>
+<body data-auto-loader="true">
+      <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-badge">CV</span>
+        <span class="logo-text">Computing Veterans</span>
+      </div>
+      <div class="nav-links">
+        <a href="/cv" class="nav-link home">Home</a>
+        <a href="/#services" class="nav-link services">Services</a>
+        <a href="/#about" class="nav-link about">About</a>
+        <a href="/#features" class="nav-link features">Why Choose Us</a>
+        <a href="/#contact" class="nav-link contact">Get Started</a>
+      </div>
+      <button class="mobile-menu-btn">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+  <main class="container main">
+    <section class="hero hero-sec" style="background-color: #fff;">
+        <div class="back-home-button">
+         <a href="/cv"> <i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+      <div class="hero-content-container">
+        <div class="hero-content">
+            <div class="service-icon cloud">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+            <h1 class="hero-title">Cloud Solutions</h1>
+            <p class="hero-description">
+            Transform your business with enterprise-grade cloud solutions. We help organizations migrate, optimize, and manage their cloud infrastructure across AWS, Azure, and Google Cloud Platform. Our expert team ensures seamless transitions with zero downtime, cost optimization, and enhanced performance.
+            </p>
+            <div class="hero-buttons">
+            <button class="btn btn-primary"><a href="/#contact">Get Started</a></button>
+            <button class="btn btn-secondary"><a href="/#contact">Schedule Consultation</a></button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600&h=400" alt="Cloud Computing" />
+        </div>
+      </div>
+    </section>
+
+    <section class="key-benefits">
+      <h2 class="section-title">Key Benefits</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-check"></i></div>
+          <h3>Reduce infrastructure costs by up to 40%</h3>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-check"></i></div>
+          <h3>Scale resources on-demand without hardware investments</h3>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-check"></i></div>
+          <h3>Improve business continuity with automatic backups</h3>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-check"></i></div>
+          <h3>Enhanced security with enterprise-grade protection</h3>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-check"></i></div>
+          <h3>Global reach with multi-region deployment</h3>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-check"></i></div>
+          <h3>99.99% uptime guarantee with redundancy</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="whats-included">
+      <h2 class="section-title">What's Included</h2>
+      <div class="included-grid">
+        <div class="included-list">
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Cloud Migration & Strategy Planning</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Infrastructure as Code (IaC) Implementation</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Cost Optimization & Resource Management</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Disaster Recovery Planning</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Performance Optimization</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Container Orchestration (Kubernetes)</span>
+          </div>
+        </div>
+        <div class="included-list">
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Multi-Cloud Architecture Design</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Cloud Security & Compliance</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>DevOps & CI/CD Pipeline Setup</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>24/7 Cloud Monitoring & Support</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Hybrid Cloud Solutions</span>
+          </div>
+          <div class="included-item">
+            <span class="bullet">•</span>
+            <span>Serverless Architecture Implementation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <h2 class="section-title">Our Process</h2>
+      <div class="process-grid">
+        <div class="process-card">
+          <div class="process-number">1</div>
+          <h3>Assessment</h3>
+          <p>Evaluate your current infrastructure and define cloud objectives</p>
+        </div>
+        <div class="process-card">
+          <div class="process-number">2</div>
+          <h3>Planning</h3>
+          <p>Design custom cloud architecture and migration strategy</p>
+        </div>
+        <div class="process-card">
+          <div class="process-number">3</div>
+          <h3>Migration</h3>
+          <p>Execute seamless transition with zero downtime</p>
+        </div>
+        <div class="process-card">
+          <div class="process-number">4</div>
+          <h3>Optimization</h3>
+          <p>Continuous monitoring and cost optimization</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Ready to Get Started?</h2>
+      <p>Let our experts help you implement cloud solutions that drives real results for your business.</p>
+      <button class="btn btn-cta"><a href="/#contact">Contact Us Today</a></button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-about">
+          <div class="logo">
+            <span class="logo-badge">CV</span>
+            <span class="logo-text">Computing Veterans</span>
+          </div>
+          <p>Your trusted partner for innovative IT solutions and digital transformation.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i data-lucide="instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-services">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="/#services">Cloud Computing</a></li>
+              <li><a href="/#services">Internt Connectivity</a></li>
+              <li><a href="/#services">ICT Gadgets sales and repairs</a></li>
+              <li><a href="/#services">Online Visibility</a></li>
+              <li><a href="/#services">Office Security Systems</a></li>
+              <li><a href="/#services">IT advisory and Training</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-quick-links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="/#home">Home</a></li>
+              <li><a href="/#services">Services</a></li>
+              <li><a href="/#about">About</a></li>
+              <li><a href="/#features">Why Choose Us</a></li>
+              <li><a href="/#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-newsletter">
+          <h3>Newsletter</h3>
+          <p>Subscribe to our newsletter for the latest updates and news.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">
+              <i data-lucide="send"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Computing Veterans. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Back to Top Button -->
+  <button id="back-to-top" aria-label="Back to top">
+    <i data-lucide="arrow-up"></i>
+  </button>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/assets/public/js/main.js"></script>
+</body>
+</html>

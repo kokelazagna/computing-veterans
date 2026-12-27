@@ -1,0 +1,80 @@
+.msg{
+	position: fixed;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%) translateY(-100px);
+	background-color: #d4edda;
+	color: #155724;
+	font-size: 14px;
+	font-weight: 400px;
+	border: 1px solid #c3e6cb;
+	border-radius: 7px;
+	padding: 12px 16px;
+	opacity: 0;
+	transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+	z-index: 10001;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	min-width: 300px;
+	max-width: 500px;
+}
+
+.msg.show{
+	opacity: 1;
+	transform: translateX(-50%) translateY(40px);
+}
+
+.msg p {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	font-weight: 500;
+}
+
+.msg i {
+	margin-right: 10px;
+	font-size: 18px;
+}
+
+/* Success Message */
+.msg-success {
+	background-color: #d1fae5;
+	color: #065f46;
+	border-color: #10b981;
+}
+
+.msg-success i {
+	color: #10b981;
+}
+
+/* Error Message */
+.msg-error {
+	background-color: #fee2e2;
+	color: red !important;
+	border-color: #ef4444;
+}
+
+.msg-error i {
+	color: #ef4444;
+}
+
+/* Warning Message */
+.msg-warning {
+	background-color: #fef3c7;
+	color: #92400e;
+	border-color: #fde68a;
+}
+
+.msg-warning i {
+	color: #f59e0b;
+}
+
+/* Info Message */
+.msg-info {
+	background-color: #dbeafe;
+	color: #1e40af;
+	border-color: #bfdbfe;
+}
+
+.msg-info i {
+	color: #3b82f6;
+}

@@ -1,0 +1,497 @@
+/* CSR Page Styles - Dynamic Cards Design */
+
+.csr-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Introduction Section */
+.csr-intro {
+  padding: 4rem 0 5rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.back-home-button {
+  margin-bottom: 3rem;
+}
+
+.back-home-button a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.back-home-button a:hover {
+  color: #4338ca;
+  gap: 0.75rem;
+}
+
+.intro-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.intro-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.intro-text {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #4b5563;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.intro-subtext {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 4rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+
+.section-description {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #4b5563;
+  font-weight: 400;
+}
+
+/* Programs and Impact Sections */
+.csr-programs,
+.csr-impact {
+  padding: 4rem 0 !important;
+}
+
+.csr-programs {
+  background-color: #ffffff;
+}
+
+.csr-impact {
+  background-color: #ffffff;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+/* CSR Card - Perfect Layout */
+.csr-card {
+  background: #ffffff;
+  /*border-radius: 16px;*/
+  overflow: hidden;
+  /*box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);*/
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /*border: 1px solid #f0f0f0;*/
+}
+
+.csr-card:hover {
+  /*transform: translateY(-8px);*/
+/*  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  border-color: #e5e7eb;*/
+}
+
+.csr-card:hover .csr-card-title {
+  text-decoration: underline;
+}
+
+/* Card Image - Top Section */
+.csr-card-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+  background: #f3f4f6;
+  flex-shrink: 0;
+  border-radius: 0.7rem;
+}
+
+.csr-card-image.placeholder {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 3.5rem;
+  border-radius: 0.7rem;
+}
+
+
+/* Card Content - Bottom Section */
+.csr-card-content {
+  padding: 0rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+}
+
+/* Title */
+.csr-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding-top: 1rem;
+  color: #1f2937;
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: -0.02em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Description */
+.csr-card-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #4b5563;
+  margin: 0;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 6.8rem;
+}
+
+.csr-card-description.full {
+  display: block;
+  overflow: visible;
+  min-height: auto;
+}
+
+/* View More Button - Bottom */
+/*.csr-card-link {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f0f0f0;
+  width: 100%;
+  flex-shrink: 0;
+}*/
+
+/*.csr-card-link:hover {
+  color: #4338ca;
+  gap: 0.75rem;
+}
+
+.csr-card-link i {
+  font-size: 0.875rem;
+  transition: transform 0.3s ease;
+}
+
+.csr-card-link:hover i {
+  transform: translateX(4px);
+}*/
+
+/* Loading State */
+.loading-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 0;
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+.loading-state i {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 0;
+  color: #6b7280;
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+}
+
+/* Modal */
+.csr-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 1;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: #6b7280;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.modal-close:hover {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.modal-body {
+  padding: 3rem;
+}
+
+.modal-body h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+.modal-body img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.modal-body .description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #4b5563;
+  white-space: pre-wrap;
+}
+
+/* CSR Detail Page */
+.csr-detail-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.csr-detail-content {
+  background: #ffffff;
+  /*border-radius: 16px;*/
+  overflow: hidden;
+  /*box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);*/
+  /*border: 1px solid #f0f0f0;*/
+}
+
+.csr-detail-image {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.csr-detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.csr-detail-header {
+  padding: 1rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.csr-detail-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1f2937;
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.csr-detail-body {
+}
+
+.csr-detail-description {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #374151;
+  white-space: pre-wrap;
+}
+
+.csr-detail-description p {
+  margin-bottom: 1.5rem;
+}
+
+.csr-detail-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .csr-main {
+    padding: 0 1.5rem;
+  }
+
+  .csr-intro {
+    padding: 3rem 0 4rem;
+  }
+
+  .intro-content h1 {
+    font-size: 2rem;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  .section-description {
+    font-size: 1.05rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .csr-card-content {
+    padding: 1.5rem;
+  }
+
+  .modal-body {
+    padding: 2rem;
+  }
+
+  .csr-detail-image {
+    height: 300px;
+  }
+
+  .csr-detail-header {
+    padding: 2rem 2rem 1.5rem;
+  }
+
+  .csr-detail-header h1 {
+    font-size: 2rem;
+  }
+
+  .csr-detail-body {
+    padding: 2rem;
+  }
+
+  .csr-detail-description {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .csr-main {
+    padding: 0 1rem;
+  }
+
+  .intro-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.75rem;
+  }
+
+  .csr-card-content {
+    padding: 1.25rem;
+  }
+}
+

@@ -1,0 +1,9 @@
+/vendor/
+/node_modules/
+.env
+.env.backup
+.phpunit.result.cache
+
+# Sensitive configuration files (keep local copy, don't commit)
+app/config/mail_config.php
+app/config/db_config.php

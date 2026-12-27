@@ -1,0 +1,161 @@
+.msg{
+	position: fixed;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%) translateY(-100px);
+	background-color: #d4edda;
+	color: #155724;
+	border: 1px solid #c3e6cb;
+	border-radius: 7px;
+	padding: 12px 16px;
+	opacity: 0;
+	transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+	z-index: 10001;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	min-width: 300px;
+	max-width: 500px;
+}
+
+.msg.show{
+	opacity: 1;
+	transform: translateX(-50%) translateY(40px);
+}
+
+.msg p {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	font-weight: 500;
+}
+
+.msg i {
+	margin-right: 10px;
+	font-size: 18px;
+}
+
+/* Success Message */
+.msg-success {
+	background-color: #d1fae5;
+	color: #065f46;
+	border-color: #a7f3d0;
+}
+
+.msg-success i {
+	color: #10b981;
+}
+
+/* Error Message */
+.msg-error {
+	background-color: #fee2e2;
+	color: #991b1b;
+	border-color: #fecaca;
+}
+
+.msg-error i {
+	color: #ef4444;
+}
+
+/* Warning Message */
+.msg-warning {
+	background-color: #fef3c7;
+	color: #92400e;
+	border-color: #fde68a;
+}
+
+.msg-warning i {
+	color: #f59e0b;
+}
+
+/* Info Message */
+.msg-info {
+	background-color: #dbeafe;
+	color: #1e40af;
+	border-color: #bfdbfe;
+}
+
+.msg-info i {
+	color: #3b82f6;
+}
+.backdrop-modal{
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.5);
+	backdrop-filter: blur(1px);
+	z-index: 9999;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.backdrop-modal.show{
+	visibility: visible;
+	opacity: 1;
+}
+.modal-form {
+    display: none;
+    position: fixed; 
+    left: 50%;
+    top: 50%;
+    max-width: fit-content;
+    width: 100%;
+    transform: translate(-50%, -50%);
+    animation: modal-anim 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10000;
+    max-height: 93vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Firefox scrollbar styling */
+    scrollbar-width: thin;                 /* make it thin */
+    scrollbar-color: #888 #f1f1f1;         /* thumb | track */
+}
+
+/* Chrome, Edge, Safari scrollbar styling */
+.modal-form::-webkit-scrollbar {
+    width: 2px;                            /* scrollbar width */
+}
+
+.modal-form::-webkit-scrollbar-track {
+    background: #f1f1f1;                   /* track color */
+}
+
+.modal-form::-webkit-scrollbar-thumb {
+    background-color: #888;                /* thumb color */
+    border-radius: 4px;                    /* rounded edges */
+}
+
+.modal-form::-webkit-scrollbar-thumb:hover {
+    background-color: #555;                /* darker on hover */
+}
+
+.eye-icon {
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	transform: translate(-50%,-50%);
+	cursor: pointer;
+	color: #9CA3AF;
+	transition: color 0.3s;
+	font-size: 18px;
+}
+
+.eye-icon:hover {
+	color: #6B7280;
+}
+
+body.modal-open{
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+@keyframes modal-anim{
+	from{
+		transform: translate(-50%,-50%) scale(0.9);
+		opacity: 0;
+	}to{
+		transform: translate(-50%,-50%) scale(1.0);
+		opacity: 1;
+	}
+}
+

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Font Awesome Icon Picker (GitHub JSON)</title>
+
+<!-- Font Awesome Free CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+    body { font-family: Arial; padding: 20px; }
+
+    #iconSelectBox {
+        width: 250px;
+        padding: 10px;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    #iconDropdown {
+        width: 250px;
+        margin-top: 10px;
+        border: 1px solid #aaa;
+        padding: 10px;
+        display: none;
+        background: white;
+        border-radius: 6px;
+    }
+
+    #searchInput {
+        width: 100%;
+        padding: 7px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: 1px solid #666;
+    }
+
+    .icon-list {
+        height: 260px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        padding: 8px;
+    }
+
+    .icon-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px;
+        cursor: pointer;
+    }
+
+    .icon-item:hover {
+        background: #f3f3f3;
+    }
+</style>
+</head>
+<body>
+
+<h2>Font Awesome Icon Picker (GitHub JSON Version)</h2>
+
+<div id="iconSelectBox">Click to select icon...</div>
+
+<div id="iconDropdown">
+    <input id="searchInput" placeholder="Search icons..." />
+    <div class="icon-list" id="iconList"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const iconSelectBox = document.getElementById("iconSelectBox");
+    const dropdown = document.getElementById("iconDropdown");
+    const searchInput = document.getElementById("searchInput");
+    const iconList = document.getElementById("iconList");
+
+    // GitHub raw URL
+    const githubJSON =
+        "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.x/metadata/icons.json";
+
+    let allIcons = [];
+
+    // Load icons from GitHub
+    try {
+        const response = await fetch(githubJSON);
+        const data = await response.json();
+
+        // Extract only FREE Font Awesome icons
+        allIcons = Object.keys(data).filter(
+            icon => data[icon].free && data[icon].free.length > 0
+        );
+
+        renderIcons(allIcons);
+
+    } catch (error) {
+        console.error("Error loading GitHub JSON:", error);
+        iconList.innerHTML = "<p style='color:red'>Failed to load icons from GitHub.</p>";
+    }
+
+    function renderIcons(list) {
+        iconList.innerHTML = "";
+        list.forEach(icon => {
+            const html = `
+                <div class="icon-item" data-icon="${icon}">
+                    <i class="fa-solid fa-${icon}"></i>
+                    <span>${icon}</span>
+                </div>
+            `;
+            iconList.insertAdjacentHTML("beforeend", html);
+        });
+    }
+
+    // Open dropdown
+    iconSelectBox.addEventListener("click", () => {
+        dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+    });
+
+    // Search box filter
+    searchInput.addEventListener("input", () => {
+        const value = searchInput.value.toLowerCase();
+        const filtered = allIcons.filter(i => i.includes(value));
+        renderIcons(filtered);
+    });
+
+    // Click icon to select
+    iconList.addEventListener("click", e => {
+        const item = e.target.closest(".icon-item");
+        if (!item) return;
+
+        const selectedIcon = item.dataset.icon;
+        iconSelectBox.innerHTML = `<i class="fa-solid fa-${selectedIcon}"></i>  ${selectedIcon}`;
+        dropdown.style.display = "none";
+    });
+
+});
+</script>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/lucide@latest/" rel="stylesheet">
+  <link rel="stylesheet" href="assets/public/css/style.css">
+  <link rel="stylesheet" href="assets/public/css/message.css">
+  <link rel="stylesheet" href="assets/public/css/animations.css">
+  <script type="module" src="assets/public/js/send_msg/userSendMsg.js"></script>
+</head>
+<body>
+  <div class="night-light-overlay"></div>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-badge">CV</span>
+        <span class="logo-text">Computing Veterans</span>
+      </div>
+      <div class="nav-links">
+        <a href="#home" class="nav-link home">Home</a>
+        <a href="#services" class="nav-link services">Services</a>
+        <a href="#about" class="nav-link about">About</a>
+        <a href="#features" class="nav-link features">Why Choose Us</a>
+        <a href="#contact" class="nav-link contact">Get Started</a>
+        <a href="/login" class="nav-link admin"> <i class="fa-solid fa-user-shield"></i> Staff</a>
+      </div>
+      <button class="mobile-menu-btn">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="verification">
+                    <i data-lucide="shield-check"></i>
+                    <span>Trusted IT Solutions Since 2010</span>
+                </div>
+                <h1>Your Trusted IT Partner for Digital Excellence</h1>
+                <p>Computing Veterans delivers cutting-edge IT solutions to help businesses thrive in the digital age. From cybersecurity to cloud infrastructure, we've got you covered.</p>
+                <div class="hero-buttons">
+                    <div class="btn start-button">
+                        <a href="#contact" class="btn-primary">Get Started </a>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                    <div class="hero-button">
+                        <a href="#services" class="btn btn-outline">Explore Services</a>
+                    </div>
+                </div>
+                <div class="hero-stat">
+                    <div>
+                        <div class="stat-number" data-count="500">500+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div>
+                        <div class="stat-number" data-count="10">10+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div>
+                        <div class="stat-number" data-count="99">99%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img 
+                    src="assets/hero-image.svg" 
+                    alt="Hero Illustration"
+                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1759844197486-5b3612c7d534?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0ZWNobm9sb2d5JTIwb2ZmaWNlJTIwdGVhbXxlbnwxfHx8fDE3NjE4OTk2NDB8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral';">
+                
+                    <div class="expert">
+                        <i class="fa-solid fa-users"></i>
+                        <div class="hero-image-overlay-text">
+                            <span class="overlay-title">Expert Team</span>
+                            <span class="overlay-text">50+ Professionals</span>
+                        </div>
+                    </div>
+                    <div class="response">
+                        <i class="fa-solid fa-bolt"></i>
+                        <div class="hero-image-overlay-text">
+                            <span class="overlay-title">Fast Response</span>
+                            <span class="overlay-text">24/7 Support</span>
+                        </div>
+                    </div>
+            </div>
+        </div>
+   </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-header services">
+        <h3><i class="fa-solid fa-concierge-bell"></i> Our Services</h3>
+        <p>Comprehensive IT Solutions for Every Need</p>
+        <p style="color: gray;">We provide end-to-end IT services designed to transform your business and drive digital innovation.</p>
+      </div>
+      <div class="services-grid" id="services-container">
+        <div class="service-card" contenteditable="true">
+            <div class="card-content">
+                <div class="service-icon cloud">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+                <h3>Cloud Computing</h3>
+                <p>Seamless migration and management of your cloud infrastructure with AWS, Azure, and Google Cloud</p>
+                <div class="services-view-btn">
+                    <button><a href="/CV/view/cc">View More</a></button>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>    
+        </div>
+        <div class="service-card">
+            <div class="card-content">
+                <div class="service-icon internet">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <h3>Internt Connectivity</h3>
+                <p>Seamless migration and management of your cloud infrastructure with AWS, Azure, and Google Cloud your cloud infrastructure with AWS, Azure, and Google Cloudyour cloud infrastructure with AWS, Azure, and Google Cloud</p>
+                <div class="services-view-btn">
+                    <button><a href="/CV/view/inc">View More</a></button>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>    
+        </div>
+        <div class="service-card">
+            <div class="card-content">
+                <div class="service-icon repairs">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <h3>ICT Gadgets sales and repairs</h3>
+                <p>Seamless migration and management of your cloud infrastructure with AWS, Azure, and Google Cloud</p>
+                <div class="services-view-btn">
+                   <button><a href="/CV/view/igsar">View More</a></button>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>    
+        </div>
+        <div class="service-card">
+            <div class="card-content">
+                <div class="service-icon visibility">
+                    <i class="fa-solid fa-tower-cell"></i>
+                </div>
+                <h3>Online Visibility</h3>
+                <p>Seamless migration and management of your cloud infrastructure with AWS, Azure, and Google Cloud</p>
+                <div class="services-view-btn">
+                    <button><a href="/CV/view/ov">View More</a></button>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>    
+        </div>
+        <div class="service-card">
+            <div class="card-content">
+                <div class="service-icon office">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3>Office Security Systems</h3>
+                <p>Seamless migration and management of your cloud infrastructure with AWS, Azure, and Google Cloud</p>
+                <div class="services-view-btn">
+                    <button><a href="/CV/view/oss">View More</a></button>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>    
+        </div>
+        <div class="service-card">
+            <div class="card-content">
+                <div class="service-icon training">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <h3>IT advisory and Training</h3>
+                <p>Seamless migration and management of your cloud infrastructure with AWS, Azure, and Google Cloud</p>
+                <div class="services-view-btn">
+                    <button><a href="/CV/view/iaat">View More</a></button>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Detail Modal -->
+  <div id="service-modal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <div id="service-detail">
+        <!-- Service details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="about cont">
+    <div class="container">
+        <div class="hero-image">
+            <img src="assests/image/about.jpg" alt="about image"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1759668358660-0d06064f0f84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB3b3Jrc3BhY2UlMjBjb21wdXRlcnxlbnwxfHx8fDE3NjE5MDYzMjR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral';">
+        </div>
+      <div class="about-content">
+        <h3><i class="fa-solid fa-circle-info"></i> About Computing Veterans</h3>
+        <h4>Empowering Businesses Through Technology</h4>
+        <p>Founded by industry veterans with decades of combined experience, Computer Veterans has been at the forefront of IT innovation since 2010. We're passionate about helping businesses leverage technology to achieve their goals.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <i class="fa-solid fa-circle-check"></i>
+            <div class="stat-text">
+                <h4>Experienced Professionals</h4>
+                <p>Our team brings over 15 years of industry expertise to every project.</p>
+            </div>
+          </div>
+          <div class="stat">
+            <i class="fa-solid fa-circle-check"></i>
+            <div class="stat-text">
+                <h4>Client-Centric Approach</h4>
+                <p>We prioritize your needs and deliver solutions tailored to your business.</p>
+            </div>
+          </div>
+          <div class="stat">
+            <i class="fa-solid fa-circle-check"></i>
+            <div class="stat-text">
+                <h4>Cutting-Edge Technology</h4>
+                <p>We stay ahead of the curve with the latest tools and methodologies.</p>
+            </div>
+          </div>
+          <div class="about-exp">
+            <div class="exp-card">
+                <i class="fa-solid fa-award exl"></i>
+                <span>Excellence</span>
+            </div>
+            <div class="exp-card">
+                <i class="fa-solid fa-lightbulb innov"></i>
+                <span>Innovation</span>
+            </div>
+            <div class="exp-card">
+                <i class="fa-solid fa-heart inte"></i>
+                <span>Integrity</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-header why-us">
+        <h3><i class="fa-solid fa-award"></i> Why Choose Us </h3>
+        <p>The Computing Veterans Advantage</p>
+        <p style="color: gray;">We combine expertise, dedication, and cutting-edge technology to deliver exceptional results for your business.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock assistance whenever you need it</p>
+          <div class="why-us-stats">
+            <span> < 15 min</span>
+            <p>Response Time</p>
+          </div>
+        </div>
+               <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-thumbs-up"></i>
+          </div>
+          <h3>Proven Results</h3>
+          <p>Track record of successful implementations</p>
+          <div class="why-us-stats">
+            <span> 500+ </span>
+            <p>Projects Delivered</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3>Scalable Solutions</h3>
+          <p>Grow your infrastructure as your business expands</p>
+          <div class="why-us-stats">
+            <span>300%</span>
+            <p>Avg Growth</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3>Modern Technology</h3>
+          <p>Latest tools and best practicest</p>
+          <div class="why-us-stats">
+            <span>100%</span>
+            <p>Up-to-date</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header contact">
+        <h3><i class="fa-solid fa-phone"></i> Get In Touch </h3>
+        <p>Get in touch with us for any inquiries or to discuss your project.</p>
+        <p style="color: gray;">Let's discuss how Computer Veterans can help your business thrive. Reach out today for a free consultation.</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon phone">
+                <i class="fa-solid fa-phone-volume"></i>
+              </div>
+              <div class="contact-item-content">
+                <h3>Phone</h3>
+                <span>+250 791641761</span>
+                <p>Mon-Fri 9am-22pm</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon email">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="contact-item-content">
+                <h3>Email</h3>
+                <span>computingveterans@gmail.com</span>
+                <p>For general inquiries and support</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon office">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="contact-item-content">
+                <h3>Office</h3>
+                <span>123 Tech Boulevard</span>
+                <p>Busanza, Radari</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <div class="combined">
+              <div class="form-group">
+                <label for="name">Name <span style="color: red;">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email <span style="color: red;">*</span></label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+              </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Phone <span style="color: red;">*</span></label>
+            <input type="number" id="subject" name="phone" placeholder="Phone" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message <span style="color: red;">*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="send-button" id="sendMsgBtn">Send Message <i class="fa-solid fa-paper-plane "></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-about">
+          <div class="logo">
+            <span class="logo-badge">CV</span>
+            <span class="logo-text">Computing Veterans</span>
+          </div>
+          <p>Your trusted partner for innovative IT solutions and digital transformation.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i data-lucide="instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-services">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="#services">Cloud Computing</a></li>
+              <li><a href="#services">Internt Connectivity</a></li>
+              <li><a href="#services">ICT Gadgets sales and repairs</a></li>
+              <li><a href="#services">Online Visibility</a></li>
+              <li><a href="#services">Office Security Systems</a></li>
+              <li><a href="#services">IT advisory and Training</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-quick-links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#features">Why Choose Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <!-- <div class="footer-newsletter">
+          <h3>Newsletter</h3>
+          <p>Subscribe to our newsletter for the latest updates and news.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">
+              <i data-lucide="send"></i>
+            </button>
+          </form>
+        </div> -->
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Computing Veterans. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" aria-label="Back to top">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="assets/public/js/main.js"></script>
+</body>
+</html>
