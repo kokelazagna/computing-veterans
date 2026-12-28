@@ -7,3 +7,4 @@ vendor
 .env.backup
 app/config/mail_config.php
 .phpunit.result.cache
+assets/public/images
