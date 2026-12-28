@@ -4,8 +4,8 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
 
 FROM php:8.4-apache
-RUN docker-php-ext-install mysqli \
-    && a2enmod rewrite \
+RUN docker-php-ext-install mysqli curl \
+    && a2enmod rewrite deflate expires headers \
     && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
     && mkdir -p /var/lib/php/sessions \
     && chown www-data:www-data /var/lib/php/sessions
